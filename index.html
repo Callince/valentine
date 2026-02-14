@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Haripriya</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:wght@400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+*{ margin:0; padding:0; box-sizing:border-box; }
+
+body{
+  background:#0a0008;
+  color:#ff4d88;
+  font-family:'Playfair Display',serif;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+}
+
+/* ═══ STARFIELD CANVAS ═══ */
+#stars{
+  position:fixed;
+  inset:0;
+  z-index:0;
+}
+
+/* ═══ FLOATING PARTICLES ═══ */
+.bg-particle{
+  position:fixed;
+  border-radius:50%;
+  pointer-events:none;
+  opacity:0;
+  animation:floatUp linear forwards;
+  z-index:1;
+}
+
+@keyframes floatUp{
+  0%{ transform:translateY(0) scale(0); opacity:0; }
+  15%{ opacity:.35; }
+  85%{ opacity:.12; }
+  100%{ transform:translateY(-110vh) scale(1); opacity:0; }
+}
+
+/* ═══ START SCREEN ═══ */
+#startScreen{
+  position:fixed;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  background:radial-gradient(ellipse at center, #1a0012 0%, #0a0008 70%);
+  z-index:100;
+  cursor:pointer;
+  gap:16px;
+}
+
+.start-deco{
+  font-family:'Great Vibes',cursive;
+  font-size:clamp(1rem, 2.5vw, 1.4rem);
+  color:rgba(255,77,136,.3);
+  letter-spacing:6px;
+  animation:fadeSlideIn 2s ease forwards;
+  opacity:0;
+}
+
+.start-deco.top{ animation-delay:.3s; }
+.start-deco.bottom{ animation-delay:1.8s; }
+
+@keyframes fadeSlideIn{
+  from{ opacity:0; transform:translateY(8px); }
+  to{ opacity:1; transform:translateY(0); }
+}
+
+#startScreen h1{
+  font-family:'Great Vibes',cursive;
+  font-size:clamp(2.8rem, 7vw, 5.5rem);
+  color:transparent;
+  background:linear-gradient(135deg, #ff4d88, #ff8fa3, #ff2d55, #ffb3c6);
+  background-size:300% 300%;
+  -webkit-background-clip:text;
+  background-clip:text;
+  animation:shimmerText 6s ease infinite, breathe 3s ease-in-out infinite;
+  filter:drop-shadow(0 0 25px rgba(255,77,136,.4));
+  opacity:0;
+  animation:textReveal 1.5s ease .5s forwards, shimmerText 6s ease infinite;
+}
+
+@keyframes textReveal{
+  from{ opacity:0; transform:scale(.9); filter:drop-shadow(0 0 0 transparent); }
+  to{ opacity:1; transform:scale(1); filter:drop-shadow(0 0 25px rgba(255,77,136,.4)); }
+}
+
+@keyframes shimmerText{
+  0%{ background-position:0% 50%; }
+  50%{ background-position:100% 50%; }
+  100%{ background-position:0% 50%; }
+}
+
+#startScreen .tap-text{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(0.8rem, 1.8vw, 1rem);
+  color:rgba(255,77,136,.35);
+  letter-spacing:4px;
+  text-transform:uppercase;
+  animation:pulse 2.5s ease-in-out infinite;
+  opacity:0;
+  animation:fadeSlideIn 1s ease 2.2s forwards, pulse 2.5s ease-in-out 3s infinite;
+}
+
+@keyframes breathe{
+  0%,100%{ transform:scale(1); }
+  50%{ transform:scale(1.02); }
+}
+
+@keyframes pulse{
+  0%,100%{ opacity:.3; }
+  50%{ opacity:.7; }
+}
+
+/* ─── Heart beat icon on start screen ─── */
+.heart-icon{
+  font-size:clamp(2rem, 4vw, 3rem);
+  animation:heartBeat 1.2s ease-in-out infinite;
+  opacity:0;
+  animation:fadeSlideIn .8s ease 1.2s forwards, heartBeat 1.2s ease-in-out 2s infinite;
+}
+
+@keyframes heartBeat{
+  0%,100%{ transform:scale(1); }
+  15%{ transform:scale(1.25); }
+  30%{ transform:scale(1); }
+  45%{ transform:scale(1.15); }
+  60%{ transform:scale(1); }
+}
+
+/* ─── Fade out ─── */
+#startScreen.fadeOut{
+  animation:fadeOutScreen 1.2s ease forwards;
+}
+
+@keyframes fadeOutScreen{
+  to{ opacity:0; pointer-events:none; }
+}
+
+/* ═══ MAIN CONTENT ═══ */
+#main{
+  display:none;
+  width:95%;
+  max-width:1300px;
+  opacity:0;
+  transition:opacity 2s ease;
+  z-index:10;
+}
+
+#main.visible{ opacity:1; }
+
+.content{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:clamp(20px, 4vw, 60px);
+}
+
+/* ═══ LEFT TEXT ═══ */
+#text{
+  font-family:'Dancing Script',cursive;
+  font-size:clamp(1.6rem, 3.5vw, 3.2rem);
+  line-height:1.4;
+  width:clamp(200px, 30vw, 400px);
+  text-align:left;
+  min-height:120px;
+  opacity:0;
+  transition:opacity 1.2s ease, transform 0.8s ease;
+  transform:translateY(12px);
+  color:#ff6b8a;
+  text-shadow:0 0 20px rgba(255,77,136,.3), 0 0 50px rgba(255,77,136,.1);
+}
+
+#text.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* ─── Decorative line under text ─── */
+#textLine{
+  width:0;
+  height:2px;
+  background:linear-gradient(90deg, transparent, #ff4d88, transparent);
+  margin-top:12px;
+  transition:width 1s ease;
+  opacity:0.5;
+}
+
+#textLine.show{ width:80%; }
+
+/* ═══ CENTER VIDEO ═══ */
+.videoSection{ flex-shrink:0; position:relative; }
+
+.videoSection iframe,
+.videoSection #yt{
+  width:clamp(220px, 28vw, 320px);
+  height:clamp(390px, 50vw, 570px);
+  border:none;
+  border-radius:18px;
+  box-shadow:
+    0 0 30px rgba(255,77,136,.3),
+    0 0 60px rgba(255,77,136,.12),
+    0 4px 25px rgba(0,0,0,.7),
+    inset 0 0 0 1px rgba(255,77,136,.15);
+  animation:videoGlow 4s ease-in-out infinite;
+}
+
+/* ─── Decorative frame corners ─── */
+.video-frame{
+  position:absolute;
+  width:24px;
+  height:24px;
+  border-color:#ff4d88;
+  border-style:solid;
+  opacity:.4;
+  animation:cornerPulse 3s ease-in-out infinite;
+}
+.video-frame.tl{ top:-8px; left:-8px; border-width:2px 0 0 2px; border-radius:4px 0 0 0; }
+.video-frame.tr{ top:-8px; right:-8px; border-width:2px 2px 0 0; border-radius:0 4px 0 0; }
+.video-frame.bl{ bottom:-8px; left:-8px; border-width:0 0 2px 2px; border-radius:0 0 0 4px; }
+.video-frame.br{ bottom:-8px; right:-8px; border-width:0 2px 2px 0; border-radius:0 0 4px 0; }
+
+@keyframes cornerPulse{
+  0%,100%{ opacity:.3; }
+  50%{ opacity:.6; }
+}
+
+@keyframes videoGlow{
+  0%,100%{ box-shadow:0 0 30px rgba(255,77,136,.3), 0 0 60px rgba(255,77,136,.12), 0 4px 25px rgba(0,0,0,.7); }
+  50%{ box-shadow:0 0 45px rgba(255,77,136,.45), 0 0 90px rgba(255,77,136,.2), 0 4px 25px rgba(0,0,0,.7); }
+}
+
+/* ═══ CTA BUTTON ═══ */
+.ctaSection{
+  width:clamp(160px, 20vw, 300px);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:12px;
+}
+
+#nextBtn{
+  width:100%;
+  height:clamp(70px, 10vw, 120px);
+  font-size:clamp(1.2rem, 2.2vw, 2rem);
+  border:none;
+  border-radius:60px;
+  background:linear-gradient(135deg, #ff2d55, #ff6b8a, #e8265d);
+  background-size:200% 200%;
+  color:white;
+  cursor:pointer;
+  display:none;
+  font-family:'Dancing Script',cursive;
+  box-shadow:
+    0 0 30px rgba(255,45,85,.5),
+    0 10px 40px rgba(0,0,0,.4),
+    inset 0 1px 0 rgba(255,255,255,.2);
+  transition:transform .3s, box-shadow .3s;
+  animation:gradientShift 3s ease infinite, btnGlow 2s ease-in-out infinite;
+  letter-spacing:1px;
+  position:relative;
+  overflow:hidden;
+}
+
+#nextBtn::after{
+  content:'';
+  position:absolute;
+  top:-50%;
+  left:-50%;
+  width:200%;
+  height:200%;
+  background:linear-gradient(45deg, transparent 40%, rgba(255,255,255,.15) 50%, transparent 60%);
+  animation:sheen 3s ease-in-out infinite;
+}
+
+@keyframes sheen{
+  0%,100%{ transform:translateX(-100%) rotate(25deg); }
+  50%{ transform:translateX(100%) rotate(25deg); }
+}
+
+#nextBtn:hover{
+  transform:scale(1.08) translateY(-2px);
+  box-shadow:0 0 50px rgba(255,45,85,.7), 0 15px 50px rgba(0,0,0,.4);
+}
+
+@keyframes gradientShift{
+  0%{ background-position:0% 50%; }
+  50%{ background-position:100% 50%; }
+  100%{ background-position:0% 50%; }
+}
+
+@keyframes btnGlow{
+  0%,100%{ box-shadow:0 0 30px rgba(255,45,85,.5), 0 10px 40px rgba(0,0,0,.4); }
+  50%{ box-shadow:0 0 50px rgba(255,45,85,.7), 0 10px 50px rgba(0,0,0,.4); }
+}
+
+/* ═══ RESPONSIVE ═══ */
+@media(max-width:900px){
+  .content{ flex-direction:column; gap:25px; }
+  #text{ text-align:center; width:90%; min-height:80px; }
+  #textLine{ margin:12px auto 0; }
+  .ctaSection{ width:80%; max-width:300px; }
+}
+
+@media(max-width:480px){
+  .videoSection iframe,
+  .videoSection #yt{
+    width:85vw;
+    height:calc(85vw * 16/9);
+    max-height:55vh;
+  }
+}
+</style>
+</head>
+<body>
+
+<canvas id="stars"></canvas>
+
+<!-- ═══ Start Screen ═══ -->
+<div id="startScreen">
+  <p class="start-deco top">~ a letter from my heart ~</p>
+  <h1>For You, Haripriya</h1>
+  <div class="heart-icon">&#10084;&#65039;</div>
+  <p class="tap-text">tap to begin</p>
+</div>
+
+<!-- ═══ Background Music ═══ -->
+<audio id="bgm" preload="auto">
+  <source src="static/audio/Puthu Mazha.mp3" type="audio/mpeg">
+</audio>
+
+<!-- ═══ Main Content ═══ -->
+<div id="main">
+  <div class="content">
+
+    <div style="display:flex;flex-direction:column;">
+      <div id="text"></div>
+      <div id="textLine"></div>
+    </div>
+
+    <div class="videoSection">
+      <div class="video-frame tl"></div>
+      <div class="video-frame tr"></div>
+      <div class="video-frame bl"></div>
+      <div class="video-frame br"></div>
+      <div id="yt"></div>
+    </div>
+
+    <div class="ctaSection">
+      <button id="nextBtn">Continue &#10141;</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- YouTube IFrame API -->
+<script src="https://www.youtube.com/iframe_api"></script>
+
+<script>
+const startScreen = document.getElementById("startScreen");
+const main = document.getElementById("main");
+const textBox = document.getElementById("text");
+const textLine = document.getElementById("textLine");
+const audio = document.getElementById("bgm");
+const nextBtn = document.getElementById("nextBtn");
+
+let ytPlayer = null;
+let videoCheckInterval = null;
+let videoUnmuted = false;
+
+const lines = [
+  "Haripriya\u2026",
+  "Loving you has changed me internally.",
+  "You make me want to become a better man.",
+  "Not just in words.",
+  "In the way I live.",
+  "In the way I care.",
+  "In the way I would like to be there for you.",
+  "I want to be your peace.",
+  "Your safety.",
+  "Your happiness.",
+  "Every single day."
+];
+
+let index = 0;
+
+/* ═══ STARFIELD ═══ */
+(function initStars(){
+  const c = document.getElementById('stars');
+  const ctx = c.getContext('2d');
+  let stars = [];
+
+  function resize(){
+    c.width = window.innerWidth;
+    c.height = window.innerHeight;
+    stars = Array.from({length:200}, ()=>({
+      x: Math.random()*c.width,
+      y: Math.random()*c.height,
+      r: Math.random()*1.5 + 0.3,
+      a: Math.random(),
+      da: (Math.random()-.5)*.02
+    }));
+  }
+
+  function draw(){
+    ctx.clearRect(0,0,c.width,c.height);
+    stars.forEach(s=>{
+      s.a += s.da;
+      if(s.a > 1 || s.a < 0) s.da = -s.da;
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI*2);
+      ctx.fillStyle = `rgba(255,${150+Math.random()*50|0},${180+Math.random()*40|0},${s.a*.5})`;
+      ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  }
+
+  resize();
+  draw();
+  window.addEventListener('resize', resize);
+})();
+
+/* ═══ FLOATING PARTICLES ═══ */
+function spawnBgParticles(){
+  setInterval(()=>{
+    const p = document.createElement('div');
+    p.className = 'bg-particle';
+    const size = 2 + Math.random()*5;
+    p.style.width = size+'px';
+    p.style.height = size+'px';
+    p.style.left = Math.random()*100+'vw';
+    p.style.bottom = '-10px';
+    p.style.background = `rgba(255,${ 50 + Math.random()*100 | 0 },${100 + Math.random()*80 | 0},.5)`;
+    p.style.animationDuration = (8 + Math.random()*8)+'s';
+    document.body.appendChild(p);
+    setTimeout(()=>p.remove(), 16000);
+  }, 500);
+}
+
+/* ═══ SEAMLESS AUDIO LOOP ═══ */
+audio.addEventListener("timeupdate", ()=>{
+  if(audio.duration && audio.currentTime > audio.duration - 1){
+    audio.currentTime = 0;
+    audio.play();
+  }
+});
+
+/* ═══ YOUTUBE API ═══ */
+function onYouTubeIframeAPIReady(){}
+
+function createYTPlayer(){
+  ytPlayer = new YT.Player('yt', {
+    videoId: 'c8DPtWebtfU',
+    playerVars:{
+      autoplay:1, mute:1, loop:1,
+      playlist:'c8DPtWebtfU',
+      controls:0, modestbranding:1,
+      playsinline:1, rel:0
+    },
+    events:{ 'onReady': onPlayerReady }
+  });
+}
+
+function onPlayerReady(){
+  videoCheckInterval = setInterval(checkVideoTime, 500);
+}
+
+function checkVideoTime(){
+  if(!ytPlayer || videoUnmuted) return;
+  if(ytPlayer.getCurrentTime() >= 40){
+    videoUnmuted = true;
+    fadeAudioTo(audio, 0.15, 1500);
+    ytPlayer.unMute();
+    ytPlayer.setVolume(80);
+    clearInterval(videoCheckInterval);
+  }
+}
+
+function fadeAudioTo(el, target, dur){
+  const start = el.volume, diff = target - start;
+  const steps = 30, stepTime = dur / steps;
+  let step = 0;
+  const fade = setInterval(()=>{
+    step++;
+    el.volume = Math.max(0, Math.min(1, start + diff * step / steps));
+    if(step >= steps) clearInterval(fade);
+  }, stepTime);
+}
+
+/* ═══ START EXPERIENCE ═══ */
+startScreen.onclick = ()=>{
+  startScreen.classList.add('fadeOut');
+
+  setTimeout(()=>{
+    startScreen.style.display = "none";
+    main.style.display = "block";
+    requestAnimationFrame(()=> main.classList.add('visible'));
+
+    audio.volume = 0.8;
+    audio.play().catch(()=>{});
+    createYTPlayer();
+    spawnBgParticles();
+    setTimeout(showNextLine, 800);
+  }, 1100);
+};
+
+/* ═══ TEXT SEQUENCE ═══ */
+function showNextLine(){
+  if(index >= lines.length){
+    nextBtn.style.display = "block";
+    return;
+  }
+
+  textBox.classList.remove('show');
+  textLine.classList.remove('show');
+
+  setTimeout(()=>{
+    const line = lines[index];
+    textBox.textContent = line;
+    textBox.classList.add('show');
+    textLine.classList.add('show');
+
+    const wordCount = line.trim().split(/\s+/).length;
+    let duration = wordCount * 700;
+    if(index === 0) duration += 1000;
+
+    index++;
+    setTimeout(showNextLine, duration);
+  }, 600);
+}
+
+/* ═══ NAVIGATE ═══ */
+nextBtn.onclick = ()=>{
+  document.body.style.transition = 'opacity 1s ease';
+  document.body.style.opacity = '0';
+  setTimeout(()=> window.location.href = "page2.html", 1000);
+};
+</script>
+
+</body>
+</html>

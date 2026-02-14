@@ -1,0 +1,13 @@
+# Flask (not needed for GitHub Pages)
+app.py
+requirements.txt
+templates/
+__pycache__/
+*.pyc
+venv/
+.env
+
+# OS
+Thumbs.db
+.DS_Store
+desktop.ini
